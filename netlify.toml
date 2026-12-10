@@ -8,3 +8,9 @@
 
 [functions]
   node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/samenreizen"
+  to = "/"
+  status = 301
+  force = true
