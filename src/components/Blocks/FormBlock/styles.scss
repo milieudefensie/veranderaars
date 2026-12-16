@@ -45,6 +45,12 @@
       color: var(--nb-grey);
     }
 
+    // columns-default forces `display: block` on the form, so `gap` does not apply and fields
+    // rendered directly under <form> (no <fieldset>) would otherwise touch each other.
+    .ui-form-hubspot.columns-default form > .hs-form-field {
+      margin-bottom: 16px;
+    }
+
     form .hs-form-field .input input {
       background-color: var(--white);
       border: 1px solid var(--dark);

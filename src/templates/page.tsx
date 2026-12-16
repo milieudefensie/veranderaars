@@ -6,14 +6,16 @@ import HeroBasic from '../components/Global/HeroBasic/hero-basic';
 import SimpleText from '../components/Blocks/SimpleText/simple-text';
 import FloatLayout from '../components/Global/FloatLayout/float-layout';
 import StructuredTextDefault from '../components/Blocks/StructuredTextDefault/structured-text-default';
+import { isHubspotFormAllowedForSlug } from '../components/Blocks/HubspotForm/config';
 import type { BasicPageTemplate } from '../types';
 
 interface PageContext {
   id: string;
   language: string;
+  slug?: string;
 }
 
-const Page: React.FC<PageProps<BasicPageTemplate, PageContext>> = ({ data: { page, favicon } }) => {
+const Page: React.FC<PageProps<BasicPageTemplate, PageContext>> = ({ data: { page, favicon }, pageContext }) => {
   const { seo, title, introduction, backgroundColor, heroBackgroundImage, smallHero = false, content } = page;
 
   return (
@@ -26,7 +28,7 @@ const Page: React.FC<PageProps<BasicPageTemplate, PageContext>> = ({ data: { pag
         <FloatLayout reduceOverlap>
           <h1 className="main-heading">{title}</h1>
           {introduction && <SimpleText limitedWidth block={{ text: introduction }} extraClassNames={'introduction'} />}
-          <StructuredTextDefault content={content} />
+          <StructuredTextDefault content={content} forceHubspotForms={isHubspotFormAllowedForSlug(pageContext?.slug)} />
         </FloatLayout>
       </div>
     </Layout>
