@@ -24,9 +24,10 @@ import BlockTestimonial from '../BlockTestimonial/block-testimonial';
 
 interface StructuredTextDefaultProps {
   content: any;
+  forceHubspotForms?: boolean;
 }
 
-const StructuredTextDefault: React.FC<StructuredTextDefaultProps> = ({ content }) => {
+const StructuredTextDefault: React.FC<StructuredTextDefaultProps> = ({ content, forceHubspotForms = false }) => {
   if (!content || !content.value) return null;
 
   return (
@@ -41,7 +42,7 @@ const StructuredTextDefault: React.FC<StructuredTextDefaultProps> = ({ content }
           case 'DatoCmsHighlightTool':
             return <HighlightTools block={record} key={record.id} />;
           case 'DatoCmsTextHubspotForm':
-            return <FormBlock block={record} key={record.id} />;
+            return <FormBlock block={record} key={record.id} forceEnabled={forceHubspotForms} />;
           case 'DatoCmsTable':
             return <Table key={record.id} content={record} />;
           case 'DatoCmsShare':

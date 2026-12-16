@@ -27,10 +27,11 @@ interface FormBlockProps {
     variant?: string;
   };
   isHomepage?: boolean;
+  forceEnabled?: boolean;
 }
 
 const FormBlock: React.FC<FormBlockProps> = (props) => {
-  if (!HUBSPOT_FORMS_ENABLED) return null;
+  if (!HUBSPOT_FORMS_ENABLED && !props.forceEnabled) return null;
 
   return <HubspotFormBlock {...props} />;
 };
